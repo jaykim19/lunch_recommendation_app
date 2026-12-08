@@ -49,9 +49,12 @@ defineProps({
 
     <p v-else-if="!isLoading" class="placeholder">
       <template v-if="emptyMessage">{{ emptyMessage }}</template>
-      <template v-else>
+      <!-- <template v-else>
         아직 메뉴를 뽑지 않았어요.<br />
         키워드로 AI 추천을 받거나 메뉴 뽑기 버튼을 눌러보세요.
+      </template> -->
+      <template v-else>
+        키워드를 입력하여 오늘의 메뉴를 AI 추천 받아보세요.
       </template>
     </p>
   </section>

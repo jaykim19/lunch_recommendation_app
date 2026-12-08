@@ -151,7 +151,7 @@ function onEscapeKeyDown(event) {
           원하는 카테고리를 고르고 오늘의 메뉴를 뽑아보세요.
         </p>
       </div>
-      <div class="hero-stats" aria-label="추천 현황">
+      <!-- <div class="hero-stats" aria-label="추천 현황">
         <span>
           <strong>{{ selectedCategoryCount }}</strong>
           카테고리
@@ -160,7 +160,7 @@ function onEscapeKeyDown(event) {
           <strong>{{ availableMenuCount }}</strong>
           메뉴 후보
         </span>
-      </div>
+      </div> -->
     </header>
 
     <AiRecommendInput
@@ -172,18 +172,18 @@ function onEscapeKeyDown(event) {
 
     <section class="toolbar">
       <div class="toolbar-heading">
-        <span class="section-label">카테고리 필터</span>
+        <!-- <span class="section-label">카테고리 필터</span> -->
         <!-- <span class="toolbar-hint">입맛에 맞는 후보만 남겨요</span> -->
       </div>
       <div ref="categorySelectRef" class="category-select-wrap">
-        <button
+        <!--<button
           id="category-select-trigger"
           class="category-select-trigger"
           type="button"
           @click="showCategoryOptions = !showCategoryOptions"
         >
           {{ categorySummary }}
-        </button>
+        </button>-->
 
         <div v-if="showCategoryOptions" class="category-options">
           <label class="category-option category-option-all">
