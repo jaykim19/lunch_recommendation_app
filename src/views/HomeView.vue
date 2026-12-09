@@ -147,8 +147,7 @@ function onEscapeKeyDown(event) {
           <h1>오늘의 한끼픽</h1>
         </div>
         <p>
-          고민은 짧게, 점심은 맛있게.<br />
-          원하는 카테고리를 고르고 오늘의 메뉴를 뽑아보세요.
+          고민은 짧게, 점심은 맛있게.
         </p>
       </div>
       <!-- <div class="hero-stats" aria-label="추천 현황">
@@ -224,7 +223,7 @@ function onEscapeKeyDown(event) {
       :disabled="!hasSelectedCategories"
       @click="store.resetAllStats"
     >
-      선택과 기록 초기화
+      추천 메뉴 초기화
     </button>
 
     <ChoiceButtons :disabled="!store.currentFood || !!store.confirmedFood" @confirm="onConfirm" @reject="onReject" />
