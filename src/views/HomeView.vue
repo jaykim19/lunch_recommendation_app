@@ -138,7 +138,7 @@ function onEscapeKeyDown(event) {
 </script>
 
 <template>
-  <main class="layout">
+  <main class="layout" tabindex="-1">
     <header class="hero">
       <div class="hero-copy">
         <span class="hero-kicker">Lunch Recommendation</span>
