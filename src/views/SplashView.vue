@@ -1,5 +1,21 @@
 <script setup>
-defineEmits(["start"]);
+import { onBeforeUnmount, ref } from "vue";
+
+const emit = defineEmits(["start"]);
+
+const SLIDE_DURATION_MS = 1100;
+const slideDuration = `${SLIDE_DURATION_MS}ms`;
+const isLoading = ref(false);
+let startTimer;
+
+function handleStart() {
+  if (isLoading.value) return;
+
+  isLoading.value = true;
+  startTimer = setTimeout(() => emit("start"), SLIDE_DURATION_MS);
+}
+
+onBeforeUnmount(() => clearTimeout(startTimer));
 </script>
 
 <template>
@@ -37,8 +53,17 @@ defineEmits(["start"]);
         </p>
       </div>
 
-      <button class="splash-start-button" type="button" @click="$emit('start')">
-        <span>메뉴 고르러 가기</span>
+      <button
+        class="splash-start-button"
+        :class="{ 'is-loading': isLoading }"
+        type="button"
+        :aria-disabled="isLoading"
+        @click="handleStart"
+      >
+        <span class="button-fill" aria-hidden="true"></span>
+        <span class="button-label" aria-live="polite">
+          {{ isLoading ? "메뉴판 여는 중..." : "메뉴 고르러 가기" }}
+        </span>
         <span class="button-arrow" aria-hidden="true">→</span>
       </button>
 
@@ -286,15 +311,17 @@ defineEmits(["start"]);
 }
 
 .splash-start-button {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  overflow: hidden;
   width: min(100%, 360px);
   min-height: 58px;
   margin-top: clamp(28px, 5vh, 42px);
   border: 0;
   border-radius: 16px;
-  padding: 0 10px 0 22px;
+  padding: 0 58px;
   background: linear-gradient(135deg, #155b40, #1f7a55 62%, #27936b);
   color: #fff;
   box-shadow: 0 16px 32px rgba(31, 122, 85, 0.28);
@@ -304,7 +331,21 @@ defineEmits(["start"]);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
+.button-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, #1a6b4a, #1f7a55);
+}
+
+.button-label {
+  position: relative;
+}
+
 .button-arrow {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: 9px;
   display: grid;
   place-items: center;
   width: 40px;
@@ -315,12 +356,25 @@ defineEmits(["start"]);
   transition: transform 0.18s ease;
 }
 
-.splash-start-button:hover {
+.splash-start-button.is-loading {
+  background: #0f4531;
+  cursor: progress;
+}
+
+.is-loading .button-fill {
+  animation: button-fill v-bind(slideDuration) cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.is-loading .button-arrow {
+  animation: button-slide v-bind(slideDuration) cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.splash-start-button:not(.is-loading):hover {
   box-shadow: 0 20px 38px rgba(31, 122, 85, 0.34);
   transform: translateY(-2px);
 }
 
-.splash-start-button:hover .button-arrow {
+.splash-start-button:not(.is-loading):hover .button-arrow {
   transform: translateX(3px);
 }
 
@@ -338,6 +392,25 @@ defineEmits(["start"]);
   color: #8a8378;
   font-size: 0.76rem;
   font-weight: 700;
+}
+
+/* 채움 영역의 끝이 화살표를 따라가도록 두 애니메이션의 시작·끝 위치를 맞춘다. */
+@keyframes button-fill {
+  from {
+    width: 58px;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes button-slide {
+  from {
+    left: 9px;
+  }
+  to {
+    left: calc(100% - 49px);
+  }
 }
 
 @keyframes splash-enter {
@@ -425,8 +498,18 @@ defineEmits(["start"]);
   .lunch-box,
   .plate-shadow,
   .food-chip,
-  .sparkle {
+  .sparkle,
+  .is-loading .button-fill,
+  .is-loading .button-arrow {
     animation: none;
+  }
+
+  .is-loading .button-fill {
+    width: 100%;
+  }
+
+  .is-loading .button-arrow {
+    left: calc(100% - 49px);
   }
 
   .splash-start-button,
