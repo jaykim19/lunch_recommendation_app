@@ -64,7 +64,7 @@ onBeforeUnmount(() => clearTimeout(startTimer));
         <span class="button-label" aria-live="polite">
           {{ isLoading ? "메뉴판 여는 중..." : "메뉴 고르러 가기" }}
         </span>
-        <span class="button-arrow" aria-hidden="true">→</span>
+        <span class="button-arrow" aria-hidden="true">←</span>
       </button>
 
       <!-- <p class="splash-footnote">AI 맞춤 추천</p> -->
@@ -333,9 +333,9 @@ onBeforeUnmount(() => clearTimeout(startTimer));
 
 .button-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0 0 0 auto;
   width: 0;
-  background: linear-gradient(90deg, #1a6b4a, #1f7a55);
+  background: linear-gradient(270deg, #1a6b4a, #1f7a55);
 }
 
 .button-label {
@@ -345,7 +345,7 @@ onBeforeUnmount(() => clearTimeout(startTimer));
 .button-arrow {
   position: absolute;
   top: calc(50% - 20px);
-  left: 9px;
+  right: 9px;
   display: grid;
   place-items: center;
   width: 40px;
@@ -375,7 +375,7 @@ onBeforeUnmount(() => clearTimeout(startTimer));
 }
 
 .splash-start-button:not(.is-loading):hover .button-arrow {
-  transform: translateX(3px);
+  transform: translateX(-3px);
 }
 
 .splash-start-button:active {
@@ -406,10 +406,10 @@ onBeforeUnmount(() => clearTimeout(startTimer));
 
 @keyframes button-slide {
   from {
-    left: 9px;
+    right: 9px;
   }
   to {
-    left: calc(100% - 49px);
+    right: calc(100% - 49px);
   }
 }
 
@@ -509,7 +509,7 @@ onBeforeUnmount(() => clearTimeout(startTimer));
   }
 
   .is-loading .button-arrow {
-    left: calc(100% - 49px);
+    right: calc(100% - 49px);
   }
 
   .splash-start-button,
